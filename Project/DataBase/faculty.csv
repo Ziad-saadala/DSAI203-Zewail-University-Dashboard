@@ -1,0 +1,133 @@
+faculty_id,name,rank,salary,school_id
+1,Dr. Hazem El-Shamy El-Shamy,Professor,56586,1
+23,Dr. Habiba Saleh Abdelrahman,Professor,57839,2
+25,Dr. Khaled Helmy El-Sayed,Professor,60576,3
+26,Dr. Mohamed Hassan Gamal,Professor,54548,3
+39,Dr. Amr Mahmoud Saleh,Professor,60243,4
+40,Dr. Jana Farouk Metwally,Professor,54669,4
+43,Dr. Aya El-Shamy Hamdy,Professor,51612,4
+5,Dr. Malak El-Sayed Rashad,Associate Professor,46731,1
+7,Dr. Dina Mahmoud Kamel,Associate Professor,45534,1
+14,Dr. Aya El-Gazzar Gamal,Associate Professor,40121,2
+19,Dr. Ahmed El-Sayed Hassan,Associate Professor,45391,2
+29,Dr. Farida Ibrahim Mansour,Associate Professor,43058,3
+33,Dr. Dina Khattab Badawy,Associate Professor,42289,3
+34,Dr. Reem Adel Mahmoud,Associate Professor,42319,3
+42,Dr. Youssef Mahmoud Soliman,Associate Professor,43369,4
+47,Dr. Habiba El-Masry Metwally,Associate Professor,41603,4
+2,Dr. Basma Soliman Hassan,Assistant Professor,38434,1
+3,Dr. Ahmed Badawy Saleh,Assistant Professor,33285,1
+4,Dr. Menna Shawky El-Gazzar,Assistant Professor,37206,1
+6,Dr. Hana Hassan Othman,Assistant Professor,33846,1
+8,Dr. Mariam Kamel Metwally,Assistant Professor,38436,1
+11,Dr. Mahmoud Hamdy Othman,Assistant Professor,35000,1
+12,Dr. Farida Saleh Nabil,Assistant Professor,35289,1
+13,Dr. Farida Kamel Mansour,Assistant Professor,38276,2
+20,Dr. Mahmoud El-Shamy Ibrahim,Assistant Professor,34605,2
+22,Dr. Hazem Fathy Metwally,Assistant Professor,33767,2
+27,Dr. Mahmoud Fathy Adel,Assistant Professor,37900,3
+28,Dr. Eyad Kamel El-Shamy,Assistant Professor,34017,3
+30,Dr. Belal Fathy Othman,Assistant Professor,32631,3
+31,Dr. Mostafa Abdelrahman Saleh,Assistant Professor,38945,3
+35,Dr. Eyad Soliman Hassan,Assistant Professor,33239,3
+38,Dr. Nour Saleh Rashad,Assistant Professor,35862,4
+44,Dr. Eyad El-Shamy Adel,Assistant Professor,37297,4
+45,Dr. Mariam Helmy Nabil,Assistant Professor,36904,4
+9,Mohamed Metwally Soliman,Teaching Assistant,19276,1
+10,Khaled Othman El-Shamy,Teaching Assistant,19811,1
+49,Mahmoud El-Masry Gamal,Teaching Assistant,18192,1
+50,Khaled Soliman El-Shamy,Teaching Assistant,19091,1
+51,Habiba El-Gazzar Metwally,Teaching Assistant,18487,1
+52,Dina Khattab Khattab,Teaching Assistant,18804,1
+53,Basma Soliman Hassan,Teaching Assistant,19031,1
+54,Ali Mahmoud Nabil,Teaching Assistant,14803,1
+55,Basma Hassan Badawy,Teaching Assistant,19612,1
+56,Dina Saleh El-Masry,Teaching Assistant,15722,1
+57,Farida Farouk Shawky,Teaching Assistant,16921,1
+58,Yara Darwish Gamal,Teaching Assistant,19224,1
+59,Ziad Darwish El-Masry,Teaching Assistant,14734,1
+60,Salma Nabil Adel,Teaching Assistant,15154,1
+61,Hana Hassan Othman,Teaching Assistant,17021,1
+62,Sara Adel Kamel,Teaching Assistant,14742,1
+63,Farida Metwally Rashad,Teaching Assistant,18083,1
+64,Mahmoud Kamel Gamal,Teaching Assistant,18916,1
+15,Dina Adel Gamal,Teaching Assistant,18539,2
+16,Salma El-Masry Adel,Teaching Assistant,19448,2
+17,Basma Abdelrahman Kamel,Teaching Assistant,15696,2
+18,Dina Shawky Mahmoud,Teaching Assistant,19919,2
+21,Ahmed El-Masry Saleh,Teaching Assistant,15014,2
+24,Habiba Helmy El-Gazzar,Teaching Assistant,17327,2
+65,Dina Helmy Gamal,Teaching Assistant,16118,2
+66,Habiba Metwally Fathy,Teaching Assistant,18202,2
+67,Mohamed Metwally Soliman,Teaching Assistant,15056,2
+68,Youssef Othman Gamal,Teaching Assistant,19492,2
+69,Khaled Othman El-Shamy,Teaching Assistant,17517,2
+70,Reem Mostafa Fathy,Teaching Assistant,15875,2
+71,Mahmoud Hamdy Othman,Teaching Assistant,17742,2
+72,Reem Othman Rashad,Teaching Assistant,16056,2
+73,Farida Saleh Nabil,Teaching Assistant,18490,2
+74,Reem El-Gazzar Helmy,Teaching Assistant,17547,2
+75,Belal Nabil Badawy,Teaching Assistant,16203,2
+76,Ahmed Ibrahim Mostafa,Teaching Assistant,19371,2
+77,Aya El-Gazzar Gamal,Teaching Assistant,18010,2
+78,Sara Mansour Farouk,Teaching Assistant,19674,2
+79,Dina Adel Gamal,Teaching Assistant,18072,2
+80,Nayera Rashad Saleh,Teaching Assistant,14275,2
+81,Salma El-Masry Adel,Teaching Assistant,14805,2
+82,Basma Othman Othman,Teaching Assistant,18220,2
+83,Mariam Adel Abdelrahman,Teaching Assistant,17487,2
+84,Reem El-Sayed Hamdy,Teaching Assistant,16182,2
+85,Dina Shawky Mahmoud,Teaching Assistant,15594,2
+86,Habiba Mostafa Adel,Teaching Assistant,14114,2
+87,Ali Hassan Adel,Teaching Assistant,18756,2
+88,Ali El-Shamy El-Gazzar,Teaching Assistant,15628,2
+89,Marawan Mahmoud El-Shamy,Teaching Assistant,14365,2
+90,Nour Saleh Khattab,Teaching Assistant,19205,2
+91,Menna Mostafa Hassan,Teaching Assistant,16567,2
+92,Dina Othman Darwish,Teaching Assistant,15104,2
+93,Hazem Fathy Metwally,Teaching Assistant,15074,2
+94,Salma El-Sayed Kamel,Teaching Assistant,19476,2
+32,Habiba El-Sayed Helmy,Teaching Assistant,17493,3
+36,Kareem Hassan Shawky,Teaching Assistant,16673,3
+95,Amr Mostafa El-Gazzar,Teaching Assistant,18800,3
+96,Hana Gamal Kamel,Teaching Assistant,17198,3
+97,Tarek Gamal El-Gazzar,Teaching Assistant,15611,3
+98,Yara Hassan Mahmoud,Teaching Assistant,17189,3
+99,Ziad Ibrahim Badawy,Teaching Assistant,16842,3
+100,Menna Khattab Hassan,Teaching Assistant,14209,3
+101,Reem El-Masry Saleh,Teaching Assistant,16487,3
+102,Basma El-Masry Mahmoud,Teaching Assistant,18076,3
+103,Aya Metwally El-Shamy,Teaching Assistant,15398,3
+104,Tarek Metwally Gamal,Teaching Assistant,15695,3
+105,Nayera El-Shamy El-Masry,Teaching Assistant,17758,3
+106,Hazem Saleh Othman,Teaching Assistant,14569,3
+107,Farida Ibrahim Mansour,Teaching Assistant,19302,3
+108,Kareem Ibrahim Hamdy,Teaching Assistant,18462,3
+109,Youssef Adel Khattab,Teaching Assistant,19249,3
+110,Belal Fathy Othman,Teaching Assistant,19559,3
+111,Mohamed Mostafa Hamdy,Teaching Assistant,18341,3
+112,Eyad El-Gazzar Gamal,Teaching Assistant,15128,3
+113,Amr Saleh Abdelrahman,Teaching Assistant,17194,3
+114,Nour Kamel Rashad,Teaching Assistant,17392,3
+115,Ali Helmy Nabil,Teaching Assistant,15533,3
+116,Menna Abdelrahman Farouk,Teaching Assistant,17800,3
+117,Dina Khattab Badawy,Teaching Assistant,17405,3
+118,Salma Adel Abdelrahman,Teaching Assistant,16668,3
+119,Reem Adel Mahmoud,Teaching Assistant,18319,3
+120,Nour Badawy Mahmoud,Teaching Assistant,15755,3
+121,Hazem Hassan El-Sayed,Teaching Assistant,17720,3
+122,Malak Kamel Rashad,Teaching Assistant,19491,3
+37,Nour Rashad Khattab,Teaching Assistant,14718,4
+41,Mariam El-Sayed Hassan,Teaching Assistant,15709,4
+46,Mohamed Nabil Othman,Teaching Assistant,19756,4
+48,Youssef Darwish Mahmoud,Teaching Assistant,17675,4
+123,Kareem Hassan Shawky,Teaching Assistant,15284,4
+124,Menna Rashad Saleh,Teaching Assistant,18688,4
+125,Eyad Mahmoud El-Shamy,Teaching Assistant,19865,4
+126,Nour Rashad Khattab,Teaching Assistant,18653,4
+127,Eyad Metwally Nabil,Teaching Assistant,18610,4
+128,Nour Saleh Rashad,Teaching Assistant,15086,4
+129,Khaled El-Gazzar Farouk,Teaching Assistant,14789,4
+130,Nayera Abdelrahman Mahmoud,Teaching Assistant,19607,4
+131,Youssef Khattab Shawky,Teaching Assistant,19917,4
+132,Kareem Hamdy Hamdy,Teaching Assistant,14870,4

@@ -1,0 +1,154 @@
+<mxfile host="65bd71144e">
+    <diagram id="zewail-erd-1" name="Zewail University ERD">
+        <mxGraphModel dx="1070" dy="934" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="ent_school" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#1E3A8A;" value="School" vertex="1">
+                    <mxGeometry height="60" width="140" x="520" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="ent_program" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#1E3A8A;" value="Program" vertex="1">
+                    <mxGeometry height="60" width="140" x="220" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="ent_faculty" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#1E3A8A;" value="Faculty" vertex="1">
+                    <mxGeometry height="60" width="140" x="820" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="ent_student" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#1E3A8A;" value="Student" vertex="1">
+                    <mxGeometry height="60" width="140" x="520" y="660" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_offers" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#78350F;" value="Offers" vertex="1">
+                    <mxGeometry height="70" width="110" x="360" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_belongs" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#78350F;" value="Belongs_To" vertex="1">
+                    <mxGeometry height="70" width="120" x="690" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_enrolls" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#78350F;" value="Enrolls_In" vertex="1">
+                    <mxGeometry height="70" width="120" x="350" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel_advises" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#78350F;" value="Course" vertex="1">
+                    <mxGeometry height="70" width="110" x="690" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_school_offers" edge="1" parent="1" source="ent_school" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="rel_offers" value="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_offers_program" edge="1" parent="1" source="rel_offers" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="ent_program" value="N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_school_belongs" edge="1" parent="1" source="ent_school" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="rel_belongs" value="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_belongs_faculty" edge="1" parent="1" source="rel_belongs" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="ent_faculty" value="N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_program_enrolls" edge="1" parent="1" source="ent_program" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="rel_enrolls" value="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_enrolls_student" edge="1" parent="1" source="rel_enrolls" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="ent_student" value="N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_faculty_advises" edge="1" parent="1" source="ent_faculty" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="rel_advises" value="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_advises_student" edge="1" parent="1" source="rel_advises" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#334155;fontSize=13;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" target="ent_student" value="N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_school_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" value="&lt;u&gt;school_id&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="45" width="120" x="360" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_school_name" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="school_name" vertex="1">
+                    <mxGeometry height="45" width="120" x="530" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_school_budget" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="annual_budget" vertex="1">
+                    <mxGeometry height="45" width="120" x="700" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_s1" edge="1" parent="1" source="ent_school" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_school_id" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_s2" edge="1" parent="1" source="ent_school" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_school_name" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_s3" edge="1" parent="1" source="ent_school" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_school_budget" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_prog_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" value="&lt;u&gt;program_id&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="45" width="120" x="40" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_prog_name" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="program_name" vertex="1">
+                    <mxGeometry height="45" width="120" x="20" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_prog_credits" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="required_credits" vertex="1">
+                    <mxGeometry height="45" width="125" x="30" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_prog_tuition" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="tuition_per_credit" vertex="1">
+                    <mxGeometry height="45" width="130" x="150" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_p1" edge="1" parent="1" source="ent_program" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_prog_id" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_p2" edge="1" parent="1" source="ent_program" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_prog_name" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_p3" edge="1" parent="1" source="ent_program" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_prog_credits" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_p4" edge="1" parent="1" source="ent_program" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_prog_tuition" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_fac_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" value="&lt;u&gt;faculty_id&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="45" width="120" x="1020" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_fac_name" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="name" vertex="1">
+                    <mxGeometry height="45" width="120" x="1040" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_fac_rank" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="rank" vertex="1">
+                    <mxGeometry height="45" width="120" x="1030" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_fac_salary" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="salary" vertex="1">
+                    <mxGeometry height="45" width="120" x="900" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_f1" edge="1" parent="1" source="ent_faculty" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_fac_id" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_f2" edge="1" parent="1" source="ent_faculty" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_fac_name" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_f3" edge="1" parent="1" source="ent_faculty" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_fac_rank" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_f4" edge="1" parent="1" source="ent_faculty" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_fac_salary" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_stu_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#1E3A8A;" value="&lt;u&gt;student_id&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="45" width="120" x="310" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_stu_name" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="name" vertex="1">
+                    <mxGeometry height="45" width="110" x="445" y="795" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_stu_gpa" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="gpa" vertex="1">
+                    <mxGeometry height="45" width="110" x="585" y="795" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_stu_year" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="admission_year" vertex="1">
+                    <mxGeometry height="45" width="125" x="720" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="attr_stu_schol" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontSize=12;fontColor=#0F172A;" value="has_scholarship" vertex="1">
+                    <mxGeometry height="45" width="125" x="770" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_st1" edge="1" parent="1" source="ent_student" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_stu_id" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_st2" edge="1" parent="1" source="ent_student" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_stu_name" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_st3" edge="1" parent="1" source="ent_student" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_stu_gpa" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_st4" edge="1" parent="1" source="ent_student" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_stu_year" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ea_st5" edge="1" parent="1" source="ent_student" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#64748B;" target="attr_stu_schol" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
