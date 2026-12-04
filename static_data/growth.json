@@ -1,0 +1,100 @@
+[
+  {
+    "year": 2013,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 130.0,
+    "School of Sciences": 149.0
+  },
+  {
+    "year": 2014,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 182.0,
+    "School of Sciences": 199.0
+  },
+  {
+    "year": 2015,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 242.0,
+    "School of Sciences": 260.0
+  },
+  {
+    "year": 2016,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 297.0,
+    "School of Sciences": 297.0
+  },
+  {
+    "year": 2017,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 362.0,
+    "School of Sciences": 341.0
+  },
+  {
+    "year": 2018,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 447.0,
+    "School of Sciences": 394.0
+  },
+  {
+    "year": 2019,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 496.0,
+    "School of Sciences": 467.0
+  },
+  {
+    "year": 2020,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 553.0,
+    "School of Sciences": 483.0
+  },
+  {
+    "year": 2021,
+    "School of Business": null,
+    "School of Computational Sciences and AI": null,
+    "School of Engineering": 595.0,
+    "School of Sciences": 566.0
+  },
+  {
+    "year": 2022,
+    "School of Business": null,
+    "School of Computational Sciences and AI": 314.0,
+    "School of Engineering": 681.0,
+    "School of Sciences": 617.0
+  },
+  {
+    "year": 2023,
+    "School of Business": 110.0,
+    "School of Computational Sciences and AI": 437.0,
+    "School of Engineering": 721.0,
+    "School of Sciences": 657.0
+  },
+  {
+    "year": 2024,
+    "School of Business": 243.0,
+    "School of Computational Sciences and AI": 590.0,
+    "School of Engineering": 795.0,
+    "School of Sciences": 697.0
+  },
+  {
+    "year": 2025,
+    "School of Business": 379.0,
+    "School of Computational Sciences and AI": 743.0,
+    "School of Engineering": 859.0,
+    "School of Sciences": 740.0
+  },
+  {
+    "year": 2026,
+    "School of Business": 506.0,
+    "School of Computational Sciences and AI": 861.0,
+    "School of Engineering": 908.0,
+    "School of Sciences": 796.0
+  }
+]

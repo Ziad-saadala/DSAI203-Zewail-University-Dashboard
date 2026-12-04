@@ -1,0 +1,20 @@
+[
+  {
+    "program": "FIN",
+    "program_name": "Finance and Actuarial Science",
+    "scholarship": 123,
+    "self_funded": 306
+  },
+  {
+    "program": "MOT",
+    "program_name": "Management of Technology",
+    "scholarship": 118,
+    "self_funded": 301
+  },
+  {
+    "program": "OR",
+    "program_name": "Operations Research and Decision Support",
+    "scholarship": 109,
+    "self_funded": 281
+  }
+]

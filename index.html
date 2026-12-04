@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zewail University Analytics Dashboard</title>
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #0284c7);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 4px 0 0; opacity: 0.9; font-size: 14px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .card-header h3 { margin: 0; font-size: 16px; color: #1e3a8a; }
+        .chart-box { width: 100%; height: 350px; }
+        select, label { font-size: 13px; cursor: pointer; }
+        select { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Zewail City of Science, Technology and Innovation</h1>
+        <p>Executive Data Integration & Visualization Dashboard (DSAI 203)</p>
+    </div>
+    <div><strong>Academic Scope:</strong> 2013 – 2026</div>
+</header>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-header">
+            <h3>1. Student Intake Growth by School (2013 – 2026)</h3>
+            <span>Always Visible</span>
+        </div>
+        <div id="growthChart" class="chart-box"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>2. Program Enrollment (Scholarship vs. Self-Funded)</h3>
+            <select id="schoolFilter" onchange="updateProgramChart()">
+                <option value="all">All Schools</option>
+                <option value="1">CSAI</option>
+                <option value="2">Engineering</option>
+                <option value="3">Sciences</option>
+                <option value="4">Business</option>
+            </select>
+        </div>
+        <div id="programChart" class="chart-box"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>3. School Financial Distribution (EGP)</h3>
+            <div>
+                <label><input type="radio" name="finMetric" value="budget" checked onchange="updateFinanceChart()"> Annual Budget</label>
+                <label style="margin-left:10px;"><input type="radio" name="finMetric" value="est_revenue" onchange="updateFinanceChart()"> Est. Tuition Revenue</label>
+            </div>
+        </div>
+        <div id="financeChart" class="chart-box"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>4. Average Student GPA by School</h3>
+            <span>Always Visible</span>
+        </div>
+        <div id="gpaChart" class="chart-box"></div>
+    </div>
+
+    <div class="card" style="grid-column: span 2;">
+        <div class="card-header">
+            <h3>5. Faculty & TAs Distribution by Academic Rank</h3>
+            <span>Always Visible</span>
+        </div>
+        <div id="facultyChart" class="chart-box"></div>
+    </div>
+</div>
+
+<script>
+let programRoot, programChart, scholSeries, selfSeries, programXAxis;
+let financeRoot, financeSeries, schoolsCache = [];
+
+// 1. Multi-Line Chart
+fetch('static_data/growth.json').then(r => r.json()).then(rawData => {
+    const data = rawData.map(row => ({ ...row, year: String(row.year) }));
+    let root = am5.Root.new("growthChart");
+    root.setThemes([am5themes_Animated.new(root)]);
+    let chart = root.container.children.push(am5xy.XYChart.new(root, {
+        panX: true, panY: false, wheelX: "panX", wheelY: "zoomX",
+        layout: root.verticalLayout
+    }));
+
+    let xAxis = chart.xAxes.push(am5xy.CategoryAxis.new(root, {
+        categoryField: "year",
+        renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 30 })
+    }));
+    xAxis.data.setAll(data);
+
+    let yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+        renderer: am5xy.AxisRendererY.new(root, {})
+    }));
+
+    const schools = [
+        { field: "School of Engineering", name: "Engineering" },
+        { field: "School of Sciences", name: "Sciences" },
+        { field: "School of Computational Sciences and AI", name: "CSAI" },
+        { field: "School of Business", name: "Business" }
+    ];
+
+    schools.forEach(s => {
+        let series = chart.series.push(am5xy.LineSeries.new(root, {
+            name: s.name, xAxis: xAxis, yAxis: yAxis,
+            valueYField: s.field, categoryXField: "year",
+            tooltip: am5.Tooltip.new(root, { labelText: "{name} ({categoryX}): {valueY}" })
+        }));
+        series.strokes.template.setAll({ strokeWidth: 2.5 });
+        series.bullets.push(() => am5.Bullet.new(root, {
+            sprite: am5.Circle.new(root, { radius: 4, fill: series.get("fill") })
+        }));
+        series.data.setAll(data);
+    });
+
+    chart.set("cursor", am5xy.XYCursor.new(root, {}));
+    let legend = chart.children.push(am5.Legend.new(root, { centerX: am5.p50, x: am5.p50 }));
+    legend.data.setAll(chart.series.values);
+});
+
+// 2. Clustered Column Chart
+function initProgramChart() {
+    programRoot = am5.Root.new("programChart");
+    programRoot.setThemes([am5themes_Animated.new(programRoot)]);
+    programChart = programRoot.container.children.push(am5xy.XYChart.new(programRoot, {
+        layout: programRoot.verticalLayout
+    }));
+
+    programXAxis = programChart.xAxes.push(am5xy.CategoryAxis.new(programRoot, {
+        categoryField: "program",
+        renderer: am5xy.AxisRendererX.new(programRoot, { minGridDistance: 20 })
+    }));
+
+    let yAxis = programChart.yAxes.push(am5xy.ValueAxis.new(programRoot, {
+        renderer: am5xy.AxisRendererY.new(programRoot, {})
+    }));
+
+    function makeSeries(name, field) {
+        let s = programChart.series.push(am5xy.ColumnSeries.new(programRoot, {
+            name: name, xAxis: programXAxis, yAxis: yAxis,
+            valueYField: field, categoryXField: "program",
+            tooltip: am5.Tooltip.new(programRoot, { labelText: "{name}: {valueY}" })
+        }));
+        s.columns.template.setAll({ cornerRadiusTL: 4, cornerRadiusTR: 4 });
+        return s;
+    }
+
+    scholSeries = makeSeries("Scholarship", "scholarship");
+    selfSeries = makeSeries("Self-Funded", "self_funded");
+
+    let legend = programChart.children.push(am5.Legend.new(programRoot, { centerX: am5.p50, x: am5.p50 }));
+    legend.data.setAll(programChart.series.values);
+    updateProgramChart();
+}
+
+function updateProgramChart() {
+    let schoolId = document.getElementById("schoolFilter").value;
+    fetch(`static_data/programs_${schoolId}.json`).then(r => r.json()).then(data => {
+        programXAxis.data.setAll(data);
+        scholSeries.data.setAll(data);
+        selfSeries.data.setAll(data);
+    });
+}
+initProgramChart();
+
+// 3. Donut Chart & 4. Horizontal Bar Chart
+fetch('static_data/schools.json').then(r => r.json()).then(data => {
+    schoolsCache = data;
+
+    financeRoot = am5.Root.new("financeChart");
+    financeRoot.setThemes([am5themes_Animated.new(financeRoot)]);
+    let pieChart = financeRoot.container.children.push(am5percent.PieChart.new(financeRoot, {
+        innerRadius: am5.percent(50),
+        layout: financeRoot.verticalLayout
+    }));
+    financeSeries = pieChart.series.push(am5percent.PieSeries.new(financeRoot, {
+        valueField: "budget", categoryField: "school"
+    }));
+    financeSeries.labels.template.set("visible", false);
+    financeSeries.ticks.template.set("visible", false);
+    financeSeries.data.setAll(data);
+
+    let pieLegend = pieChart.children.push(am5.Legend.new(financeRoot, {
+        centerX: am5.p50, x: am5.p50, marginTop: 10
+    }));
+    pieLegend.data.setAll(financeSeries.dataItems);
+
+    let gpaRoot = am5.Root.new("gpaChart");
+    gpaRoot.setThemes([am5themes_Animated.new(gpaRoot)]);
+    let barChart = gpaRoot.container.children.push(am5xy.XYChart.new(gpaRoot, {}));
+
+    let yAxis = barChart.yAxes.push(am5xy.CategoryAxis.new(gpaRoot, {
+        categoryField: "school",
+        renderer: am5xy.AxisRendererY.new(gpaRoot, { inversed: true })
+    }));
+    yAxis.data.setAll(data);
+
+    let xAxis = barChart.xAxes.push(am5xy.ValueAxis.new(gpaRoot, {
+        min: 0, max: 4.0,
+        renderer: am5xy.AxisRendererX.new(gpaRoot, {})
+    }));
+
+    let barSeries = barChart.series.push(am5xy.ColumnSeries.new(gpaRoot, {
+        name: "Avg GPA", xAxis: xAxis, yAxis: yAxis,
+        valueXField: "avg_gpa", categoryYField: "school",
+        tooltip: am5.Tooltip.new(gpaRoot, { labelText: "Avg GPA: {valueX}" })
+    }));
+    barSeries.columns.template.setAll({ cornerRadiusTR: 5, cornerRadiusBR: 5 });
+    barSeries.data.setAll(data);
+});
+
+function updateFinanceChart() {
+    let metric = document.querySelector('input[name="finMetric"]:checked').value;
+    financeSeries.set("valueField", metric);
+    financeSeries.data.setAll(schoolsCache);
+}
+
+// 5. Faculty Chart
+fetch('static_data/faculty.json').then(r => r.json()).then(data => {
+    let root = am5.Root.new("facultyChart");
+    root.setThemes([am5themes_Animated.new(root)]);
+    let chart = root.container.children.push(am5xy.XYChart.new(root, {}));
+
+    let xAxis = chart.xAxes.push(am5xy.CategoryAxis.new(root, {
+        categoryField: "rank",
+        renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 20 })
+    }));
+    xAxis.data.setAll(data);
+
+    let yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+        renderer: am5xy.AxisRendererY.new(root, {})
+    }));
+
+    let series = chart.series.push(am5xy.ColumnSeries.new(root, {
+        name: "Count", xAxis: xAxis, yAxis: yAxis,
+        valueYField: "count", categoryXField: "rank",
+        tooltip: am5.Tooltip.new(root, {
+            labelText: "{categoryX}: {valueY} members\nAvg Salary: {avg_salary} EGP"
+        })
+    }));
+    series.columns.template.setAll({ cornerRadiusTL: 5, cornerRadiusTR: 5 });
+    series.data.setAll(data);
+});
+</script>
+
+</body>
+</html>

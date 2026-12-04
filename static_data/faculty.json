@@ -1,0 +1,22 @@
+[
+  {
+    "rank": "Professor",
+    "count": 7,
+    "avg_salary": 56582.0
+  },
+  {
+    "rank": "Associate Professor",
+    "count": 9,
+    "avg_salary": 43379.0
+  },
+  {
+    "rank": "Assistant Professor",
+    "count": 18,
+    "avg_salary": 35830.0
+  },
+  {
+    "rank": "Teaching Assistant",
+    "count": 98,
+    "avg_salary": 17249.0
+  }
+]

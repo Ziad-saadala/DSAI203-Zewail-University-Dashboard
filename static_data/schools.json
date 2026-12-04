@@ -1,0 +1,34 @@
+[
+  {
+    "school_id": 1,
+    "school": "School of Computational Sciences and AI",
+    "budget": 22000000.0,
+    "total_students": 2945,
+    "avg_gpa": 3.1,
+    "est_revenue": 193762800.0
+  },
+  {
+    "school_id": 2,
+    "school": "School of Engineering",
+    "budget": 28000000.0,
+    "total_students": 7268,
+    "avg_gpa": 3.1,
+    "est_revenue": 646128000.0
+  },
+  {
+    "school_id": 3,
+    "school": "School of Sciences",
+    "budget": 19000000.0,
+    "total_students": 6663,
+    "avg_gpa": 3.09,
+    "est_revenue": 609714000.0
+  },
+  {
+    "school_id": 4,
+    "school": "School of Business",
+    "budget": 12000000.0,
+    "total_students": 1238,
+    "avg_gpa": 3.08,
+    "est_revenue": 74592000.0
+  }
+]

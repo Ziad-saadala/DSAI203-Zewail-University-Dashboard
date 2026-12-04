@@ -1,0 +1,26 @@
+[
+  {
+    "program": "BMS",
+    "program_name": "Biomedical Sciences",
+    "scholarship": 468,
+    "self_funded": 1231
+  },
+  {
+    "program": "NSCI",
+    "program_name": "Nanoscience",
+    "scholarship": 470,
+    "self_funded": 1204
+  },
+  {
+    "program": "PEU",
+    "program_name": "Physics of Earth and Universe",
+    "scholarship": 465,
+    "self_funded": 1206
+  },
+  {
+    "program": "MAT",
+    "program_name": "Materials Science",
+    "scholarship": 421,
+    "self_funded": 1198
+  }
+]

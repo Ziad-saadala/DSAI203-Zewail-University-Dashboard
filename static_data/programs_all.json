@@ -1,0 +1,92 @@
+[
+  {
+    "program": "BMS",
+    "program_name": "Biomedical Sciences",
+    "scholarship": 468,
+    "self_funded": 1231
+  },
+  {
+    "program": "NSCI",
+    "program_name": "Nanoscience",
+    "scholarship": 470,
+    "self_funded": 1204
+  },
+  {
+    "program": "PEU",
+    "program_name": "Physics of Earth and Universe",
+    "scholarship": 465,
+    "self_funded": 1206
+  },
+  {
+    "program": "MAT",
+    "program_name": "Materials Science",
+    "scholarship": 421,
+    "self_funded": 1198
+  },
+  {
+    "program": "NANO",
+    "program_name": "Nanotechnology and Nanoelectronics Engineering",
+    "scholarship": 419,
+    "self_funded": 1061
+  },
+  {
+    "program": "AERO",
+    "program_name": "Aerospace Engineering",
+    "scholarship": 440,
+    "self_funded": 1029
+  },
+  {
+    "program": "CIE",
+    "program_name": "Communications and Information Engineering",
+    "scholarship": 412,
+    "self_funded": 1045
+  },
+  {
+    "program": "REE",
+    "program_name": "Renewable Energy Engineering",
+    "scholarship": 452,
+    "self_funded": 1002
+  },
+  {
+    "program": "ENV",
+    "program_name": "Environmental Engineering",
+    "scholarship": 417,
+    "self_funded": 991
+  },
+  {
+    "program": "SWD",
+    "program_name": "Software Development",
+    "scholarship": 277,
+    "self_funded": 717
+  },
+  {
+    "program": "IT",
+    "program_name": "Information Technology",
+    "scholarship": 270,
+    "self_funded": 713
+  },
+  {
+    "program": "DSAI",
+    "program_name": "Data Science and Artificial Intelligence",
+    "scholarship": 301,
+    "self_funded": 667
+  },
+  {
+    "program": "FIN",
+    "program_name": "Finance and Actuarial Science",
+    "scholarship": 123,
+    "self_funded": 306
+  },
+  {
+    "program": "MOT",
+    "program_name": "Management of Technology",
+    "scholarship": 118,
+    "self_funded": 301
+  },
+  {
+    "program": "OR",
+    "program_name": "Operations Research and Decision Support",
+    "scholarship": 109,
+    "self_funded": 281
+  }
+]

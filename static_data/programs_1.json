@@ -1,0 +1,20 @@
+[
+  {
+    "program": "SWD",
+    "program_name": "Software Development",
+    "scholarship": 277,
+    "self_funded": 717
+  },
+  {
+    "program": "IT",
+    "program_name": "Information Technology",
+    "scholarship": 270,
+    "self_funded": 713
+  },
+  {
+    "program": "DSAI",
+    "program_name": "Data Science and Artificial Intelligence",
+    "scholarship": 301,
+    "self_funded": 667
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "program": "NANO",
+    "program_name": "Nanotechnology and Nanoelectronics Engineering",
+    "scholarship": 419,
+    "self_funded": 1061
+  },
+  {
+    "program": "AERO",
+    "program_name": "Aerospace Engineering",
+    "scholarship": 440,
+    "self_funded": 1029
+  },
+  {
+    "program": "CIE",
+    "program_name": "Communications and Information Engineering",
+    "scholarship": 412,
+    "self_funded": 1045
+  },
+  {
+    "program": "REE",
+    "program_name": "Renewable Energy Engineering",
+    "scholarship": 452,
+    "self_funded": 1002
+  },
+  {
+    "program": "ENV",
+    "program_name": "Environmental Engineering",
+    "scholarship": 417,
+    "self_funded": 991
+  }
+]
