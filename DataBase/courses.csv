@@ -1,0 +1,97 @@
+course_id,course_code,course_name,credits,school_id,faculty_id
+1,CSAI 101,Introduction to Computer Science,3,1,11
+2,CSAI 102,Programming Fundamentals,3,1,4
+3,CSAI 103,Discrete Mathematics,3,1,2
+4,CSAI 104,Calculus for Computing,4,1,5
+5,CSAI 105,Digital Logic Design,3,1,8
+6,CSAI 106,Object-Oriented Programming,3,1,1
+7,CSAI 107,Linear Algebra,3,1,12
+8,CSAI 108,Probability and Statistics,4,1,7
+9,CSAI 201,Data Structures,3,1,3
+10,CSAI 202,Algorithms,3,1,6
+11,CSAI 203,Database Systems,3,1,11
+12,CSAI 204,Computer Organization,4,1,4
+13,CSAI 205,Operating Systems,3,1,2
+14,CSAI 206,Software Engineering,3,1,5
+15,CSAI 207,Machine Learning,3,1,8
+16,CSAI 208,Data Integration and Visualization,4,1,1
+17,CSAI 301,Computer Networks,3,1,12
+18,CSAI 302,Artificial Intelligence,3,1,7
+19,CSAI 303,Deep Learning,3,1,3
+20,CSAI 304,Web Development,4,1,6
+21,CSAI 305,Cloud Computing,3,1,11
+22,CSAI 306,Cybersecurity,3,1,4
+23,CSAI 307,Big Data Analytics,3,1,2
+24,CSAI 308,Natural Language Processing,4,1,5
+25,ENG 101,Engineering Mathematics I,3,2,19
+26,ENG 102,Engineering Physics,3,2,23
+27,ENG 103,Engineering Drawing,3,2,20
+28,ENG 104,Introduction to Engineering,4,2,13
+29,ENG 105,Chemistry for Engineers,3,2,14
+30,ENG 106,Engineering Mathematics II,3,2,22
+31,ENG 107,Programming for Engineers,3,2,19
+32,ENG 108,Workshop Practice,4,2,23
+33,ENG 201,Circuits and Electronics,3,2,20
+34,ENG 202,Statics,3,2,13
+35,ENG 203,Thermodynamics,3,2,14
+36,ENG 204,Signals and Systems,4,2,22
+37,ENG 205,Fluid Mechanics,3,2,19
+38,ENG 206,Materials Engineering,3,2,23
+39,ENG 207,Differential Equations,3,2,20
+40,ENG 208,Digital Systems,4,2,13
+41,ENG 301,Control Systems,3,2,14
+42,ENG 302,Electromagnetics,3,2,22
+43,ENG 303,Engineering Design,3,2,19
+44,ENG 304,Heat Transfer,4,2,23
+45,ENG 305,Power Systems,3,2,20
+46,ENG 306,Embedded Systems,3,2,13
+47,ENG 307,Communication Systems,3,2,14
+48,ENG 308,Engineering Economics,4,2,22
+49,SCI 101,General Physics I,3,3,34
+50,SCI 102,General Chemistry I,3,3,30
+51,SCI 103,General Biology,3,3,27
+52,SCI 104,Calculus I,4,3,35
+53,SCI 105,Calculus II,3,3,33
+54,SCI 106,General Physics II,3,3,29
+55,SCI 107,General Chemistry II,3,3,25
+56,SCI 108,Scientific Writing,4,3,28
+57,SCI 201,Organic Chemistry,3,3,26
+58,SCI 202,Cell Biology,3,3,31
+59,SCI 203,Quantum Mechanics I,3,3,34
+60,SCI 204,Mathematical Methods,4,3,30
+61,SCI 205,Biochemistry,3,3,27
+62,SCI 206,Thermal Physics,3,3,35
+63,SCI 207,Analytical Chemistry,3,3,33
+64,SCI 208,Statistics for Scientists,4,3,29
+65,SCI 301,Molecular Biology,3,3,25
+66,SCI 302,Solid State Physics,3,3,28
+67,SCI 303,Astrophysics,3,3,26
+68,SCI 304,Materials Characterization,4,3,31
+69,SCI 305,Nanoscience Fundamentals,3,3,34
+70,SCI 306,Genetics,3,3,30
+71,SCI 307,Computational Physics,3,3,27
+72,SCI 308,Research Methods,4,3,35
+73,BUS 101,Principles of Management,3,4,47
+74,BUS 102,Microeconomics,3,4,39
+75,BUS 103,Financial Accounting,3,4,40
+76,BUS 104,Business Mathematics,4,4,38
+77,BUS 105,Macroeconomics,3,4,43
+78,BUS 106,Business Communication,3,4,45
+79,BUS 107,Introduction to Statistics,3,4,44
+80,BUS 108,Business Law,4,4,42
+81,BUS 201,Corporate Finance,3,4,47
+82,BUS 202,Managerial Accounting,3,4,39
+83,BUS 203,Marketing Management,3,4,40
+84,BUS 204,Operations Management,4,4,38
+85,BUS 205,Business Statistics,3,4,43
+86,BUS 206,Organizational Behavior,3,4,45
+87,BUS 207,Investment Analysis,3,4,44
+88,BUS 208,Management Information Systems,4,4,42
+89,BUS 301,Actuarial Mathematics,3,4,47
+90,BUS 302,Risk Management,3,4,39
+91,BUS 303,Decision Analysis,3,4,40
+92,BUS 304,Supply Chain Management,4,4,38
+93,BUS 305,Strategic Management,3,4,43
+94,BUS 306,Financial Modeling,3,4,45
+95,BUS 307,Management of Technology,3,4,44
+96,BUS 308,Business Analytics,4,4,42

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zewail City | Academic Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <!-- amCharts 5: every chart in this project uses this library -->
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HERO: logo, filters (left) and KPI cards -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark">
+            <span>Z</span>
+            <img src="/static/img/logo.png" alt="Zewail City" onload="this.parentElement.classList.add('has-logo')" onerror="this.remove()">
+          </div>
+          <div class="brand-text"><strong>ZEWAIL CITY</strong><span>Academic Analytics</span></div>
+        </div>
+        <div class="hero-title"><h1>Academic overview</h1><p>Enrollment, student performance, courses and budget</p></div>
+      </div>
+
+      <div class="hero-grid">
+        <aside class="filters">
+          <h3>Filters</h3>
+          <label>Admission year<select id="yearFilter"><option value="all">All students</option></select></label>
+          <label>School<select id="schoolFilter"><option value="all">All schools</option></select></label>
+          <div class="slider"><label for="gpaSlider">At-risk GPA below <b id="gpaValue">2.0</b></label><input id="gpaSlider" type="range" min="1" max="3" step="0.1" value="2"></div>
+          <div class="slider"><label for="creditsSlider">and credits earned below <b id="creditsValue">60</b></label><input id="creditsSlider" type="range" min="0" max="78" step="3" value="60"></div>
+        </aside>
+
+        <section class="kpis">
+          <article class="kpi"><span>Students</span><b id="kpiStudents">—</b><small>In the selected year and school</small></article>
+          <article class="kpi"><span>Average GPA</span><b id="kpiGpa">—</b><small>Out of 4.0</small></article>
+          <article class="kpi"><span>Course pass rate</span><b id="kpiPass">—</b><small>Course scores of 60 or more</small></article>
+          <article class="kpi risk"><span>At-risk students</span><b id="kpiRisk">—</b><small>Low GPA and few credits earned</small></article>
+          <article class="kpi"><span>Courses offered</span><b id="kpiCourses">—</b><small>In the selected school(s)</small></article>
+          <article class="kpi"><span>Faculty members</span><b id="kpiFaculty">—</b><small>Doctors and teaching assistants</small></article>
+        </section>
+      </div>
+    </header>
+
+    <!-- 01 ENROLLMENT -->
+    <div class="section-title"><span>01</span><h2>Enrollment</h2></div>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head"><div><h3>Which schools are admitting more students each year?</h3><p>New students per admission year, one line per school (all years)</p></div><span class="tag">C1 · LINE</span></div>
+        <div id="chartAdmissions" class="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h3>How are the students split?</h3><p>Share of the selected students</p></div><span class="tag">C2 · DONUT</span></div>
+        <div class="buttons" id="distributionButtons"><button class="selected" data-by="school">By school</button><button data-by="scholarship">By scholarship</button></div>
+        <div id="chartDistribution" class="chart"></div>
+      </article>
+    </section>
+
+    <!-- 02 PERFORMANCE -->
+    <div class="section-title"><span>02</span><h2>Student performance</h2></div>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head"><div><h3>Which programs have the most at-risk students?</h3><p>Total students and at-risk students in each program</p></div><span class="tag">C3 · BARS</span></div>
+        <div class="pair">
+          <div><div class="mini-title">Total students</div><div id="chartProgramsTotal" class="chart small"></div></div>
+          <div><div class="mini-title">At-risk students</div><div id="chartProgramsRisk" class="chart small"></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h3>How are the GPAs distributed?</h3><p>Number of students in each GPA band, with a normal curve</p></div><span class="tag">C4 · HISTOGRAM</span></div>
+        <div id="chartGpa" class="chart"></div>
+        <div class="note">Red columns are the GPA bands below the GPA threshold. Each GPA is calculated from the student's course scores.</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h3>Do low-GPA students also fall behind in credits?</h3><p>Each dot is a student (every 10th student is drawn)</p></div><span class="tag">C5 · SCATTER</span></div>
+        <div id="chartScatter" class="chart"></div>
+        <div class="note">At-risk = GPA below the red line <b>and</b> credits below the orange line (bottom-left corner). Credits earned = credits of the courses passed (score ≥ 60).</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h3>Is academic performance improving across cohorts?</h3><p>Average GPA of each admission year (all years)</p></div><span class="tag">C6 · LINE</span></div>
+        <div id="chartCohort" class="chart"></div>
+      </article>
+    </section>
+
+    <!-- 03 COURSES -->
+    <div class="section-title"><span>03</span><h2>Course performance</h2></div>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head"><div><h3>Which courses need attention?</h3><p>The 10 courses with the lowest (or highest) pass rate</p></div><span class="tag">C7 · RANKING</span></div>
+        <div class="buttons" id="rankingButtons"><button class="selected" data-order="low">Lowest pass rate</button><button data-order="high">Highest pass rate</button></div>
+        <div id="chartCourses" class="chart tall"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h3>Is the teaching load balanced between schools?</h3><p>Courses offered and doctors who teach them, per school (all schools)</p></div><span class="tag">C8 · COLUMNS</span></div>
+        <div id="chartCourseLoad" class="chart tall"></div>
+        <div class="note">Hover a column to see how many courses each doctor teaches on average.</div>
+      </article>
+    </section>
+
+    <!-- 04 BUDGET -->
+    <div class="section-title"><span>04</span><h2>Faculty and budget</h2></div>
+    <section class="grid">
+      <article class="card wide">
+        <div class="card-head"><div><h3>Do the school budgets cover the faculty salaries?</h3><p>Yearly salaries of all faculty members against the annual budget of each school, in millions (all schools)</p></div><span class="tag">C9 · COLUMNS</span></div>
+        <div id="chartBudget" class="chart"></div>
+        <div class="note">Yearly salaries = monthly salary of every faculty member (doctors and teaching assistants) × 12. Hover a column to see the share of the budget.</div>
+      </article>
+    </section>
+
+    <footer class="footer"><span>ZEWAIL CITY · ACADEMIC ANALYTICS</span><span>Flask + SQLite + amCharts 5</span></footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
